@@ -3,3 +3,4 @@ node_modules/
 .backtest-cache/
 .claude/
 *.log
+data/
