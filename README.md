@@ -58,3 +58,17 @@ Problemas técnicos que ya están resueltos (detalles en los comentarios del có
 - ¿Por qué la divergencia triangular da ~58% en el backtest y 29% en demo?
 - ¿Hay alguna estrategia con base estadística para expiraciones cortas en Quotex, o el pago (<100%) la hace inviable?
 - ¿Cuál es una gestión de riesgo sensata para un saldo de ~$5?
+
+## Revisión
+
+Esa revisión está en [`docs/AUDIT.md`](docs/AUDIT.md). El resumen es: el punto de equilibrio está bien calculado, los backtests de una sola serie no miran el futuro, y ninguna regla publicada ni las dos reglas nuevas (reversión después de un movimiento extremo, y un efecto de hora del día) superan el punto de equilibrio en un examen que no se usó para elegirlas. El ~58% de la divergencia triangular es lo que se espera de quedarse con la mejor de muchas pruebas; en un año de velas de forex ajenas a Quotex la misma regla dio 52.4%. Con $5 y apuestas de $1, lo habitual es perder el saldo antes de llegar a $20.
+
+Para repetir los números (no manda órdenes; baja velas públicas de Dukascopy, hace falta Python 3):
+
+```bash
+node src/evaluate.js --selftest
+node src/evaluate.js --download
+node src/evaluate.js --write
+```
+
+Los números de la corrida de esta revisión están en [`docs/eval-results.txt`](docs/eval-results.txt).
